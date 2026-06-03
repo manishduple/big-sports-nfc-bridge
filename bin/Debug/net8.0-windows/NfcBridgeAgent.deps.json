@@ -1,0 +1,57 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "NfcBridgeAgent/1.0.0": {
+        "dependencies": {
+          "Fleck": "1.2.0",
+          "PCSC": "6.1.0"
+        },
+        "runtime": {
+          "NfcBridgeAgent.dll": {}
+        }
+      },
+      "Fleck/1.2.0": {
+        "runtime": {
+          "lib/netcoreapp2.0/Fleck.dll": {
+            "assemblyVersion": "1.2.0.0",
+            "fileVersion": "1.2.0.0"
+          }
+        }
+      },
+      "PCSC/6.1.0": {
+        "runtime": {
+          "lib/net7.0/PCSC.dll": {
+            "assemblyVersion": "6.1.0.0",
+            "fileVersion": "6.1.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "NfcBridgeAgent/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Fleck/1.2.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-bPLXn6QbLAFoviur6XbrKB0Zn6x04E8VibHXyHZeJsoC7bkUl5DVtzM5cZgDuqHkIrBqAXJyTNJwSNIc6wBJ2Q==",
+      "path": "fleck/1.2.0",
+      "hashPath": "fleck.1.2.0.nupkg.sha512"
+    },
+    "PCSC/6.1.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-L6FaNdtY17VyJkbx3nBlOGP9Qg4suW+2uztEB/siOiN1jm/DP6DQo8ntZJHJrBYymC6e8Q6FLeKjeU/VJBR9Lg==",
+      "path": "pcsc/6.1.0",
+      "hashPath": "pcsc.6.1.0.nupkg.sha512"
+    }
+  }
+}

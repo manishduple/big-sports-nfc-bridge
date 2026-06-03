@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "dgSpecHash": "3hyKtpYdOJw=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\shivam\\Documents\\DUPLE_WORK\\BigSports\\NfcBridgeAgent\\NfcBridgeAgent.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\shivam\\.nuget\\packages\\fleck\\1.2.0\\fleck.1.2.0.nupkg.sha512",
+    "C:\\Users\\shivam\\.nuget\\packages\\pcsc\\6.1.0\\pcsc.6.1.0.nupkg.sha512",
+    "C:\\Users\\shivam\\.nuget\\packages\\microsoft.netcore.app.ref\\8.0.25\\microsoft.netcore.app.ref.8.0.25.nupkg.sha512",
+    "C:\\Users\\shivam\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\8.0.25\\microsoft.windowsdesktop.app.ref.8.0.25.nupkg.sha512",
+    "C:\\Users\\shivam\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\8.0.25\\microsoft.aspnetcore.app.ref.8.0.25.nupkg.sha512",
+    "C:\\Users\\shivam\\.nuget\\packages\\microsoft.netcore.app.host.win-x64\\8.0.25\\microsoft.netcore.app.host.win-x64.8.0.25.nupkg.sha512"
+  ],
+  "logs": []
+}

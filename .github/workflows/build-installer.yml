@@ -1,0 +1,63 @@
+name: Build NFC Service Installer
+
+on:
+  push:
+    branches: [main, master, v1]
+    paths:
+      - 'NfcBridgeAgent/**'
+  pull_request:
+    paths:
+      - 'NfcBridgeAgent/**'
+  workflow_dispatch:
+
+jobs:
+  package-installer:
+    runs-on: windows-latest
+
+    defaults:
+      run:
+        working-directory: NfcBridgeAgent
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Publish self-contained service
+        run: >
+          dotnet publish GamingCrmNfcService.csproj
+          -c Release
+          -r win-x64
+          --self-contained true
+          -o ./publish/sc
+
+      - name: Build WiX MSI
+        run: dotnet build installer/wix/GamingCrmNfcService.Installer.wixproj -c Release
+
+      - name: Stage MSI artifact
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Copy-Item installer/wix/bin/x64/Release/*.msi dist/
+
+      - name: Upload MSI artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GamingCrmNfcService-msi
+          path: NfcBridgeAgent/dist/*.msi
+
+      # Optional code signing (requires repository secrets)
+      # - name: Sign MSI
+      #   if: github.ref == 'refs/heads/main'
+      #   shell: pwsh
+      #   env:
+      #     SIGNING_CERT_BASE64: ${{ secrets.WINDOWS_SIGNING_CERT_BASE64 }}
+      #     SIGNING_CERT_PASSWORD: ${{ secrets.WINDOWS_SIGNING_CERT_PASSWORD }}
+      #   run: |
+      #     $certPath = "$env:RUNNER_TEMP\codesign.pfx"
+      #     [IO.File]::WriteAllBytes($certPath, [Convert]::FromBase64String($env:SIGNING_CERT_BASE64))
+      #     signtool sign /fd SHA256 /f $certPath /p $env:SIGNING_CERT_PASSWORD dist/*.msi

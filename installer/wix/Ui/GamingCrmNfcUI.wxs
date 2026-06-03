@@ -1,0 +1,64 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+
+  <Fragment>
+    <UI Id="GamingCrmNfcUI">
+      <ui:WixUI Id="WixUI_InstallDir" />
+
+      <DialogRef Id="ConfigDlg" />
+      <DialogRef Id="UninstallConfigDlg" />
+
+      <!-- Route InstallDir -> Config instead of VerifyReady (suppress default Next) -->
+      <Publish Dialog="InstallDirDlg" Control="Next" Event="NewDialog" Value="ConfigDlg" Order="2" Condition="WIXUI_DONTVALIDATEPATH OR WIXUI_INSTALLDIR_VALID=&quot;1&quot;" />
+      <Publish Dialog="InstallDirDlg" Control="Next" Event="NewDialog" Value="VerifyReadyDlg" Order="2" Condition="0" />
+
+      <Publish Dialog="ConfigDlg" Control="Back" Event="NewDialog" Value="InstallDirDlg" />
+      <Publish Dialog="ConfigDlg" Control="Next" Event="DoAction" Value="ValidateConfig" Order="1" />
+      <Publish Dialog="ConfigDlg" Control="Next" Event="NewDialog" Value="VerifyReadyDlg" Order="2" />
+
+      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="ConfigDlg" Order="1" Condition="NOT Installed" />
+      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="InstallDirDlg" Order="1" Condition="0" />
+
+      <Publish Dialog="MaintenanceTypeDlg" Control="RemoveButton" Event="NewDialog" Value="UninstallConfigDlg" Order="2" Condition="1" />
+      <Publish Dialog="MaintenanceTypeDlg" Control="RemoveButton" Event="NewDialog" Value="VerifyReadyDlg" Order="2" Condition="0" />
+
+      <Publish Dialog="UninstallConfigDlg" Control="Back" Event="NewDialog" Value="MaintenanceTypeDlg" />
+      <Publish Dialog="UninstallConfigDlg" Control="Remove" Event="EndDialog" Value="Return" />
+
+      <Dialog Id="ConfigDlg" Width="370" Height="270" Title="[ProductName] Setup">
+        <Control Id="BannerBitmap" Type="Bitmap" X="0" Y="0" Width="370" Height="44" TabSkip="no" Text="!(loc.InstallDirDlgBannerBitmap)" />
+        <Control Id="BannerLine" Type="Line" X="0" Y="44" Width="370" Height="0" />
+        <Control Id="BottomLine" Type="Line" X="0" Y="234" Width="370" Height="0" />
+        <Control Id="Description" Type="Text" X="25" Y="23" Width="340" Height="15" Transparent="yes" NoPrefix="yes" Text="{\WixUI_Font_Title}Service Configuration" />
+        <Control Id="Title" Type="Text" X="25" Y="55" Width="320" Height="30" Transparent="yes" NoPrefix="yes" Text="Enter connection details for this NFC scanner station." />
+
+        <Control Id="ServerUrlLabel" Type="Text" X="25" Y="95" Width="120" Height="15" NoPrefix="yes" Text="Backend Server URL:" />
+        <Control Id="ServerUrlEdit" Type="Edit" X="25" Y="110" Width="320" Height="18" Property="SERVERURL" />
+
+        <Control Id="DeviceIdLabel" Type="Text" X="25" Y="135" Width="120" Height="15" NoPrefix="yes" Text="Device ID:" />
+        <Control Id="DeviceIdEdit" Type="Edit" X="25" Y="150" Width="320" Height="18" Property="DEVICEID" />
+
+        <Control Id="LocationIdLabel" Type="Text" X="25" Y="175" Width="120" Height="15" NoPrefix="yes" Text="Location ID:" />
+        <Control Id="LocationIdEdit" Type="Edit" X="25" Y="190" Width="320" Height="18" Property="LOCATIONID" />
+
+        <Control Id="Back" Type="PushButton" X="180" Y="243" Width="56" Height="17" Text="!(loc.WixUIBack)" />
+        <Control Id="Next" Type="PushButton" X="236" Y="243" Width="56" Height="17" Default="yes" Text="!(loc.WixUINext)" />
+        <Control Id="Cancel" Type="PushButton" X="304" Y="243" Width="56" Height="17" Cancel="yes" Text="!(loc.WixUICancel)">
+          <Publish Event="SpawnDialog" Value="CancelDlg" />
+        </Control>
+      </Dialog>
+
+      <Dialog Id="UninstallConfigDlg" Width="370" Height="170" Title="[ProductName] Setup">
+        <Control Id="Description" Type="Text" X="25" Y="25" Width="320" Height="40" NoPrefix="yes" Text="Do you also want to remove configuration files and logs?" />
+        <Control Id="RemoveConfigCheck" Type="CheckBox" X="25" Y="75" Width="320" Height="18" Property="REMOVECONFIGANDLOGS" CheckBoxValue="1" Text="Remove appsettings.json and C:\ProgramData\GamingCRM logs" />
+
+        <Control Id="Back" Type="PushButton" X="180" Y="130" Width="56" Height="17" Text="!(loc.WixUIBack)" />
+        <Control Id="Remove" Type="PushButton" X="236" Y="130" Width="56" Height="17" Default="yes" Text="Remove" />
+        <Control Id="Cancel" Type="PushButton" X="304" Y="130" Width="56" Height="17" Cancel="yes" Text="!(loc.WixUICancel)">
+          <Publish Event="SpawnDialog" Value="CancelDlg" />
+        </Control>
+      </Dialog>
+    </UI>
+  </Fragment>
+
+</Wix>

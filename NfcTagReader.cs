@@ -5,7 +5,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using PCSC;
 
-namespace NfcBridgeAgent
+namespace GamingCrmNfcService
 {
     /// <summary>
     /// Reads NTAG / Ultralight user memory and extracts the printed band number (e.g. 79.796).

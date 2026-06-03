@@ -1,0 +1,27 @@
+<Project Sdk="WixToolset.Sdk/5.0.2">
+
+  <PropertyGroup>
+    <OutputName>GamingCrmNfcService-1.0.0.2-win-x64</OutputName>
+    <Platform>x64</Platform>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="CustomActions\CustomActions.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WixToolset.UI.wixext" Version="5.0.2" />
+    <PackageReference Include="WixToolset.Util.wixext" Version="5.0.2" />
+  </ItemGroup>
+
+  <Target Name="EnsurePublishedFiles" BeforeTargets="BeforeCompile">
+    <PropertyGroup>
+      <PublishDir>$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)\..\..\publish\sc'))</PublishDir>
+      <GeneratedWxs>$(MSBuildProjectDirectory)\Generated\PublishedFiles.wxs</GeneratedWxs>
+    </PropertyGroup>
+    <Error Condition="!Exists('$(PublishDir)\GamingCrmNfcService.exe')" Text="Publish output not found at $(PublishDir). Run installer/scripts/build-installer.ps1 or dotnet publish first." />
+    <MakeDir Directories="$(MSBuildProjectDirectory)\Generated" />
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\..\scripts\generate-wix-files.ps1&quot; -PublishDir &quot;$(PublishDir)&quot; -OutputFile &quot;$(GeneratedWxs)&quot;" />
+  </Target>
+
+</Project>

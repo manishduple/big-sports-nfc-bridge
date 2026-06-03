@@ -1,0 +1,46 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+
+  <Fragment>
+    <Icon Id="AppIcon.exe" SourceFile="$(var.ProjectDir)..\..\Assets\app.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon.exe" />
+    <Property Id="ARPURLINFOABOUT" Value="https://www.bigsports.com" />
+    <Property Id="ARPHELPLINK" Value="https://www.bigsports.com" />
+  </Fragment>
+
+  <Fragment>
+    <Component Id="StartMenuShortcutsComponent" Directory="ApplicationShortcutFolder" Guid="C2D3E4F5-A6B7-4890-C123-456789ABCDEF">
+      <Shortcut
+        Id="LogsFolderShortcut"
+        Name="View Service Logs"
+        Description="Open Gaming CRM NFC Service log files"
+        Target="[LogsFolder]"
+        WorkingDirectory="LogsFolder" />
+      <Shortcut
+        Id="UninstallShortcut"
+        Name="Uninstall Gaming CRM NFC Service"
+        Description="Uninstall Gaming CRM NFC Service"
+        Target="[System64Folder]msiexec.exe"
+        Arguments="/x [ProductCode]" />
+      <RemoveFolder Id="RemoveApplicationShortcutFolder" Directory="ApplicationShortcutFolder" On="uninstall" />
+      <RegistryValue
+        Root="HKCU"
+        Key="Software\BigSports\GamingCrmNfcService\Shortcuts"
+        Name="installed"
+        Type="integer"
+        Value="1"
+        KeyPath="yes" />
+    </Component>
+
+    <Component Id="StartMenuRootComponent" Directory="ApplicationProgramsFolder" Guid="D3E4F5A6-B7C8-4901-D234-56789ABCDEF0">
+      <RemoveFolder Id="RemoveApplicationProgramsFolder" Directory="ApplicationProgramsFolder" On="uninstall" />
+      <RegistryValue
+        Root="HKCU"
+        Key="Software\BigSports\GamingCrmNfcService\StartMenu"
+        Name="installed"
+        Type="integer"
+        Value="1"
+        KeyPath="yes" />
+    </Component>
+  </Fragment>
+
+</Wix>

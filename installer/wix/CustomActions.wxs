@@ -1,0 +1,90 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+
+  <Fragment>
+    <Binary Id="CustomActionsCA" SourceFile="$(var.CustomActions.TargetDir)CustomActions.CA.dll" />
+
+    <CustomAction
+      Id="ValidateConfig"
+      BinaryRef="CustomActionsCA"
+      DllEntry="ValidateConfig"
+      Execute="immediate"
+      Return="check" />
+
+    <CustomAction
+      Id="WriteAppSettings"
+      BinaryRef="CustomActionsCA"
+      DllEntry="WriteAppSettings"
+      Execute="immediate"
+      Return="ignore" />
+
+    <CustomAction
+      Id="GrantLogPermissions"
+      BinaryRef="CustomActionsCA"
+      DllEntry="GrantLogPermissions"
+      Execute="immediate"
+      Return="ignore" />
+
+    <CustomAction
+      Id="ConfigureServiceRecovery"
+      BinaryRef="CustomActionsCA"
+      DllEntry="ConfigureServiceRecovery"
+      Execute="immediate"
+      Return="ignore" />
+
+    <CustomAction
+      Id="StartNfcService"
+      BinaryRef="CustomActionsCA"
+      DllEntry="StartNfcService"
+      Execute="immediate"
+      Return="ignore" />
+
+    <CustomAction
+      Id="SetAddFirewallRulesData"
+      Property="AddFirewallRules"
+      Value="[INSTALLFOLDER]"
+      Execute="immediate" />
+
+    <CustomAction
+      Id="SetRemoveConfigData"
+      Property="RemoveConfigAndLogs"
+      Value="[INSTALLFOLDER]#[REMOVECONFIGANDLOGS]"
+      Execute="immediate" />
+
+    <CustomAction
+      Id="AddFirewallRules"
+      BinaryRef="CustomActionsCA"
+      DllEntry="AddFirewallRules"
+      Execute="deferred"
+      Impersonate="no"
+      Return="ignore" />
+
+    <CustomAction
+      Id="RemoveFirewallRules"
+      BinaryRef="CustomActionsCA"
+      DllEntry="RemoveFirewallRules"
+      Execute="deferred"
+      Impersonate="no"
+      Return="ignore" />
+
+    <CustomAction
+      Id="RemoveConfigAndLogs"
+      BinaryRef="CustomActionsCA"
+      DllEntry="RemoveConfigAndLogs"
+      Execute="deferred"
+      Impersonate="no"
+      Return="ignore" />
+
+    <InstallExecuteSequence>
+      <Custom Action="WriteAppSettings" Before="InstallServices" Condition="NOT REMOVE" />
+      <Custom Action="GrantLogPermissions" After="WriteAppSettings" Condition="NOT REMOVE" />
+      <Custom Action="ConfigureServiceRecovery" After="InstallServices" Condition="NOT REMOVE" />
+      <Custom Action="StartNfcService" After="ConfigureServiceRecovery" Condition="NOT REMOVE" />
+      <Custom Action="SetAddFirewallRulesData" After="StartNfcService" Condition="NOT REMOVE" />
+      <Custom Action="AddFirewallRules" After="SetAddFirewallRulesData" Condition="NOT REMOVE" />
+      <Custom Action="SetRemoveConfigData" Before="RemoveFirewallRules" Condition='REMOVE="ALL"' />
+      <Custom Action="RemoveFirewallRules" Before="RemoveFiles" Condition='REMOVE="ALL"' />
+      <Custom Action="RemoveConfigAndLogs" After="RemoveFirewallRules" Condition='REMOVE="ALL"' />
+    </InstallExecuteSequence>
+  </Fragment>
+
+</Wix>

@@ -1,0 +1,36 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+
+  <Fragment>
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="GamingCrmFolder" Name="Gaming CRM">
+        <Directory Id="INSTALLFOLDER" Name="NFC Service" />
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ApplicationProgramsFolder" Name="BigSports">
+        <Directory Id="ApplicationShortcutFolder" Name="Gaming CRM NFC Service" />
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="CommonAppDataFolder">
+      <Directory Id="GamingCrmProgramDataFolder" Name="GamingCRM">
+        <Directory Id="LogsFolder" Name="Logs" />
+      </Directory>
+    </StandardDirectory>
+  </Fragment>
+
+  <Fragment>
+    <Component Id="LogsFolderComponent" Directory="LogsFolder" Guid="B1C2D3E4-F5A6-4789-B012-3456789ABCDE">
+      <CreateFolder />
+      <RegistryValue
+        Root="HKLM"
+        Key="Software\BigSports\GamingCrmNfcService"
+        Name="LogsFolder"
+        Type="integer"
+        Value="1"
+        KeyPath="yes" />
+    </Component>
+  </Fragment>
+
+</Wix>

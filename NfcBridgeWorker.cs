@@ -45,10 +45,9 @@ public sealed class NfcBridgeWorker : BackgroundService
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
         _logger.LogInformation(
-            "Gaming CRM NFC Service starting. ServerUrl={ServerUrl}, DeviceId={DeviceId}, LocationId={LocationId}",
-            string.IsNullOrWhiteSpace(_serviceOptions.ServerUrl) ? "(not configured)" : _serviceOptions.ServerUrl,
-            string.IsNullOrWhiteSpace(_serviceOptions.DeviceId) ? "(not configured)" : _serviceOptions.DeviceId,
-            string.IsNullOrWhiteSpace(_serviceOptions.LocationId) ? "(not configured)" : _serviceOptions.LocationId);
+            "Gaming CRM NFC Service starting (local WebSocket only). DeviceId={DeviceId}, LocationId={LocationId}",
+            string.IsNullOrWhiteSpace(_serviceOptions.DeviceId) ? "(not set)" : _serviceOptions.DeviceId,
+            string.IsNullOrWhiteSpace(_serviceOptions.LocationId) ? "(not set)" : _serviceOptions.LocationId);
 
         FleckLog.Level = Fleck.LogLevel.Error;
         var bindUrl = $"ws://{_webSocketOptions.BindAddress}:{_webSocketOptions.Port}";

@@ -43,9 +43,10 @@ Output (in `dist`):
 2. Accept the license agreement.
 3. Confirm the install directory (default: `C:\Program Files\Gaming CRM\NFC Service`).
 4. Enter:
-   - **Backend Server URL** — e.g. `http://192.168.1.10:3001`
-   - **Device ID** — required station identifier
+   - **Device ID** — required station identifier (for logs/telemetry)
    - **Location ID** — optional location identifier
+
+   **Note:** This service only exposes a local WebSocket on port **9000** for the browser NFC scanner. It does **not** connect to the CRM backend. Configure the CRM URL in the admin or kiosk web app (`NEXT_PUBLIC_API_BASE_URL` or same-origin bootstrap from the CRM host).
 5. Complete the wizard.
 
 The installer will:
@@ -62,7 +63,6 @@ The installer will:
 
 ```powershell
 msiexec /i "dist\GamingCrmNfcService-1.0.0-win-x64.msi" /qn `
-  SERVERURL="http://192.168.1.10:3001" `
   DEVICEID="station-01" `
   LOCATIONID="arcade-floor-a"
 ```

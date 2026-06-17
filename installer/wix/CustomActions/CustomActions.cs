@@ -17,19 +17,7 @@ public static class CustomActions
     {
         try
         {
-            var serverUrl = session["SERVERURL"] ?? string.Empty;
             var deviceId = session["DEVICEID"] ?? string.Empty;
-
-            if (!string.IsNullOrWhiteSpace(serverUrl))
-            {
-                if (!Uri.TryCreate(serverUrl.Trim(), UriKind.Absolute, out var uri)
-                    || (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps))
-                {
-                    session.Log("Invalid SERVERURL: {0}", serverUrl);
-                    RecordValidationError(session, "Please enter a valid Backend Server URL (http:// or https://).");
-                    return ActionResult.Failure;
-                }
-            }
 
             if (string.IsNullOrWhiteSpace(deviceId))
             {
@@ -61,12 +49,11 @@ public static class CustomActions
             }
 
             installFolder += "\\";
-            var serverUrl = session["SERVERURL"] ?? string.Empty;
             var deviceId = session["DEVICEID"] ?? string.Empty;
             var locationId = session["LOCATIONID"] ?? string.Empty;
             var configPath = Path.Combine(installFolder, "appsettings.json");
 
-            WriteAppSettingsFile(configPath, serverUrl, deviceId, locationId);
+            WriteAppSettingsFile(configPath, deviceId, locationId);
             session.Log("Wrote appsettings.json to {0}", configPath);
             return ActionResult.Success;
         }
@@ -265,25 +252,23 @@ public static class CustomActions
         }
     }
 
-    private static void WriteAppSettingsFile(string configPath, string serverUrl, string deviceId, string locationId)
+    private static void WriteAppSettingsFile(string configPath, string deviceId, string locationId)
     {
         if (File.Exists(configPath))
         {
             var existing = File.ReadAllText(configPath);
-            serverUrl = string.IsNullOrWhiteSpace(serverUrl) ? ReadJsonString(existing, "ServerUrl") : serverUrl.Trim();
             deviceId = string.IsNullOrWhiteSpace(deviceId) ? ReadJsonString(existing, "DeviceId") : deviceId.Trim();
             locationId = string.IsNullOrWhiteSpace(locationId) ? ReadJsonString(existing, "LocationId") : locationId.Trim();
         }
         else
         {
-            serverUrl = serverUrl?.Trim() ?? string.Empty;
             deviceId = deviceId?.Trim() ?? string.Empty;
             locationId = locationId?.Trim() ?? string.Empty;
         }
 
         var json = new StringBuilder();
         json.AppendLine("{");
-        json.AppendLine($"  \"ServerUrl\": \"{EscapeJson(serverUrl)}\",");
+        json.AppendLine("  \"ServerUrl\": \"\",");
         json.AppendLine($"  \"DeviceId\": \"{EscapeJson(deviceId)}\",");
         json.AppendLine($"  \"LocationId\": \"{EscapeJson(locationId)}\",");
         json.AppendLine("  \"WebSocket\": { \"Port\": 9000, \"BindAddress\": \"0.0.0.0\" },");
